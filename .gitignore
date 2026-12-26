@@ -1,0 +1,12 @@
+node_modules/
+data/
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.p12
+*.jks
+*.dpapi
+*.log
+*.zip
+*.idsig

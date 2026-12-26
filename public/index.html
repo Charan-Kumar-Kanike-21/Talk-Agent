@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fa">
+<title>Relay · Call assistant</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="sample.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="logo"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#007967"/><path d="M9 19v3m5.5-9v14m5.5-19v24m5.5-18v12m5.5-8v4" stroke="white" stroke-width="3.2" stroke-linecap="round"/></svg>Relay</div>
+<div class="spacer"></div>
+<span id="mode"></span>
+<a id="install" class="btn" href="Relay.apk" download><i data-icon="download"></i><span>Install<span class="wide"> on Android</span></span></a>
+<button id="settings" class="square" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button>
+</div></header>
+<main class="wrap">
+<div id="notice" role="status" hidden></div>
+<section id="banner" aria-label="Call controls">
+<svg id="waves" aria-hidden="true" viewBox="0 0 670 240" preserveAspectRatio="none"></svg>
+<div id="controls" aria-live="polite"></div>
+</section>
+<section id="library" hidden>
+<div class="section-head"><h2>Recordings</h2><span id="count"></span><div class="spacer"></div><label id="searchbox"><i data-icon="search"></i><input id="search" type="search" placeholder="Search calls and transcripts" aria-label="Search calls and transcripts"></label></div>
+<div class="panes">
+<aside aria-label="All calls"><div id="rows"></div></aside>
+<article id="detail"></article>
+</div>
+</section>
+<noscript>Turn on JavaScript to use Relay.</noscript>
+</main>
+<dialog id="sheet"><div id="sheetBody"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>
