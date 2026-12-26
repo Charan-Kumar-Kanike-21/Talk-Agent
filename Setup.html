@@ -1,14 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay | From practice to your first call</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#14263d;font:16px/1.62 system-ui,sans-serif}main{width:min(800px,93%);margin:32px auto 70px}header,section{padding:clamp(20px,4vw,36px);background:white;border-radius:22px;border:1px solid #e0e5ea;margin-bottom:16px}header{background:#132a3e;color:white}strong,b{font-weight:680}h1,h2{line-height:1.16;letter-spacing:-.04em;margin:0 0 14px}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:24px}p{margin:10px 0}ol,ul{padding-left:22px;margin-bottom:0}li{margin:9px 0;padding-left:5px}a{font-weight:650;color:#007462;text-underline-offset:3px}header a{display:inline-block;background:#7ce7ca;border-radius:12px;color:#0d2930;text-decoration:none;padding:10px 16px;margin-top:14px}.brand{color:#82ecd2;font-size:13px;letter-spacing:.15em;font-weight:800;margin:0 0 20px}code{font-size:.9em;background:#eef4f5;color:#174a54;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}dt{font-weight:650;margin-top:14px}dd{margin:3px 0}aside{padding:14px 18px;background:#e3f6ef;border-radius:12px;margin:18px 0 0}.help{color:#52667a;font-size:14px}summary{cursor:pointer;font-weight:700}details{border-top:1px solid #e2e8eb;padding:16px 0}details:last-child{padding-bottom:0}
-</style></head><body><main>
+body:target{color-scheme:dark;background:#0a131e;color:#eaf2fb}
+body:target section{background:#101d2a;border-color:#273949}
+body:target header{border-color:#29475a}
+body:target a:not(header a){color:#71e1c1}
+body:target code{color:#c4f8e8;background:#1c3643}
+body:target aside{background:#143c39}body:target details{border-color:#273949}
+body:target .help{color:#a6b9ca}
+</style></head><body id="dark"><main>
 <header><p class="brand">RELAY &nbsp; / &nbsp; GETTING STARTED</p><h1>Make your first call</h1>
 <p>Try the app now. To answer real calls, connect a phone number to a hosted copy of Relay. Your friend calls a regular number and needs no app.</p>
 <a href="Relay.apk" download>Install on Android ↓</a></header>
 <section><h2>1 &nbsp; Try the controls</h2>
 <p>Transfer <b>Relay.apk</b> to an Android 8 or newer phone. Open the file and tap <b>Install</b>. Android may ask you to allow installs from the browser or file manager you used. Open Relay with an up-to-date Android System WebView.</p>
 <p>Tap <b>Connect</b> to hear Alex’s 28-second practice call. Tap <b>Disconnect</b>, then open the latest recording. Tap a message to jump to its audio. This example uses local synthetic voices. The live assistant has its own voice.</p>
-<p>On your computer, open the included <b>Relay.html</b>. Keep the APK and this guide beside the file for the download and setup links to work.</p></section>
+<p>On your computer, open the included <b>Relay.html</b>. The standalone page includes the APK and this guide.</p>
+<p>Use the theme icon beside Settings to choose <b>Dark</b>, <b>Light</b> or <b>System</b>. Relay remembers the choice on this device. On a computer, press Space to play or pause a saved recording and the left or right arrow to skip five seconds. These shortcuts work when the page, play button or playback slider has focus.</p></section>
 <section><h2>2 &nbsp; Get a number and voice access</h2>
 <ol><li>Create a <a href="https://www.twilio.com/console">Twilio account</a>. Get a number that supports incoming Voice calls and can receive calls from your carrier. Confirm availability, local registration and forwarding charges before buying. Save the Account SID and Auth Token privately.</li>
 <li>In Twilio, <a href="https://help.twilio.com/articles/55716443330203">require authentication for stored voice recordings</a>. Relay retrieves them on your behalf.</li>
@@ -44,4 +52,4 @@
 <details><summary>Hangup is unconfirmed</summary><p>Check the other phone. If the line remains open, tap <b>Retry disconnect</b>. If the dashboard is offline, use the Twilio console to verify the call status. Reconnect the dashboard to refresh the controls.</p></details>
 <details><summary>Audio or words are missing</summary><p>The server waits for Twilio to finish processing. Check the <a href="https://www.twilio.com/docs/voice/api/recording">recording status</a> and storage settings. Transcripts can omit the final words of an abrupt hangup. Message times are approximate. Check the audio for important details.</p></details>
 <details><summary>Where do calls and messages go?</summary><p>Twilio stores audio. Relay stores caller IDs, messages and call status in its private database. OpenAI processes the conversation. Only use a server you trust, keep your dashboard password private, and agree with callers on recording and retention. The app does not automatically delete history. See README.md for administration.</p></details>
-</section><p class="help">Relay for Android · Personal call assistant · Version 1.0</p></main></body></html>
+</section><p class="help">Relay for Android · Personal call assistant · Version 1.1</p></main></body></html>

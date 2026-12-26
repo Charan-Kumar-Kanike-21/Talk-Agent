@@ -1,6 +1,10 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const icons = {
+  light:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+  dark:'M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z',
+  system:'M4 4h16a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2ZM12 17v4m-4 0h8',
+  check:'m5 12 4 4L19 6',
   download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   settings:'M10 2h4l.8 2.6 2 .9 2.6-1.1 2 3.5-2.1 2 .3 2.1-.3 2.1 2.1 2-2 3.5-2.6-1.1-2 .9L14 22h-4l-.8-2.6-2-.9-2.6 1.1-2-3.5 2.1-2-.3-2.1.3-2.1-2.1-2 2-3.5 2.6 1.1 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -118,7 +122,7 @@ function player(r,live=false){
   const shape=peaks?peaks.map((v,i)=>'<rect x="'+(i*4)+'" y="'+(20-Math.max(v,4)/2)+'" width="2.6" height="'+Math.max(v,4)+'" rx="1.3"/>').join(''):'<rect x="0" y="17" width="440" height="6" rx="3"/>';
   const wave='<svg viewBox="0 0 '+((peaks?.length||110)*4)+' 40" preserveAspectRatio="none"><defs><linearGradient id="progress" gradientUnits="userSpaceOnUse" x2="'+((peaks?.length||110)*4)+'"><stop id="played" offset="0" stop-color="#008673"/><stop id="unplayed" offset="0" stop-color="#a5babf"/></linearGradient></defs><g fill="url(#progress)">'+shape+'</g></svg>';
   $('#detail').innerHTML='<div class="line"><div><h3>'+esc(r.from)+'</h3><div class="meta">'+(live?'In practice call':r.id==='example'?'Sample conversation':date(r.created))+(r.duration?' · '+time(r.duration):'')+'</div></div><div class="spacer"></div>'+(usable&&!live&&!android&&(!sample||r.id==='example')?'<a class="square" download="Relay-'+r.created+(sample?'.wav':'.mp3')+'" href="'+(sample?'sample.wav':'/api/audio/'+r.id)+'" title="Download recording" aria-label="Download recording">'+icon('download')+'</a>':'')+'</div>'+
-    (usable?'<div class="player">'+(live?icon('mic'):'<button class="play" id="play" aria-label="Play">'+icon('play')+'</button>')+'<span id="clock">00:00</span><div class="track">'+wave+(live?'':'<input id="seek" type="range" min="0" max="'+r.duration+'" value="0" step="0.05" aria-label="Seek recording">')+'</div><span id="length">'+time(r.duration)+'</span>'+(live?'':'<button id="speed" title="Playback speed">1×</button>')+'</div>':'<div class="empty">'+(r.recording==='pending'?'Processing the recording…':'Recording unavailable for this call.')+'</div>')+
+    (usable?'<div class="player">'+(live?icon('mic'):'<button class="play" id="play" aria-label="Play" aria-keyshortcuts="Space" title="Play or pause (Space)">'+icon('play')+'</button>')+'<span id="clock">00:00</span><div class="track">'+wave+(live?'':'<input id="seek" type="range" min="0" max="'+r.duration+'" value="0" step="0.05" aria-label="Seek recording" title="Skip 5 seconds (← or →)">')+'</div><span id="length">'+time(r.duration)+'</span>'+(live?'':'<button id="speed" title="Playback speed">1×</button>')+'</div>':'<div class="empty">'+(r.recording==='pending'?'Processing the recording…':'Recording unavailable for this call.')+'</div>')+
     '<div class="transcript"><div class="line"><h3>'+(live?'Live transcript':'Transcript')+'</h3><div class="spacer"></div>'+(r.messages.length&&!live?'<button class="square" id="copy" aria-label="Copy transcript" title="Copy transcript">'+icon('copy')+'</button>':'')+'</div><div class="chat">'+(transcript||'<p class="sub">No speech was transcribed for this call.</p>')+'</div></div>';
   if($('#copy'))$('#copy').onclick=async()=>{
     const txt=r.messages.map(m=>time(m.at/1000)+'  '+(m.role==='agent'?'Relay':'Caller')+'  '+m.text).join('\n');
@@ -163,7 +167,7 @@ function finishPractice(save){
   stopPlayer();practice=null;focusKey='';render();toast(save?'Practice call ended':'Practice call closed')
 }
 function setup(){
-  const link=android?'<a class="btn solid" href="relayapp://settings">Open server settings</a>':'<a class="btn solid" href="Setup.html" target="_blank" rel="noopener">Open setup guide</a>';
+  const link=android?'<a class="btn solid" href="relayapp://settings">Open server settings</a>':'<a class="btn solid" href="Setup.html#'+document.documentElement.dataset.theme+'" target="_blank" rel="noopener">Open setup guide</a>';
   modal('Set up live calls','<p>The practice call uses a recording. Live calls need an online Relay server and a phone number.</p><ol><li>Follow the included setup guide to host Relay with Twilio Voice and an OpenAI API key.</li><li>Call your Twilio number directly to test before enabling carrier forwarding.</li><li>'+(android?'Enter your server’s HTTPS address below, then sign in.':'Open your server address and sign in to see your calls.')+'</li></ol>'+link);
 }
 function settings(){
@@ -176,6 +180,20 @@ function settings(){
     try{await api('settings',{owner:data.owner,instructions:data.instructions,auto:data.mode==='auto'});$('#sheet').close();toast('Settings saved');refresh()}catch(err){$('.error').textContent=err.message}
   }
 }
+// Playback shortcuts never send call commands or interrupt text entry.
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.isComposing ||
+      !audio || !$('#play') || $('#sheet').open || !$('#themes').hidden) return;
+  if (e.target !== document.body && !e.target.closest('#play, #seek')) return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (!e.repeat) $('#play').click();
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const limit = Number($('#seek').max);
+    if (limit>0) audio.currentTime = Math.min(limit,Math.max(0,audio.currentTime+(e.key==='ArrowLeft'?-5:5)));
+  }
+});
 $('#settings').onclick=settings;
 $('#search').oninput=library;
 $('#rows').onclick=e=>{

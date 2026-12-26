@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f7fa">
+<meta name="theme-color" content="#101d2a">
+<script src="theme.js"></script>
 <title>Relay · Call assistant</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="sample.js"></script>
@@ -15,6 +16,15 @@
 <div class="spacer"></div>
 <span id="mode"></span>
 <a id="install" class="btn" href="Relay.apk" download><i data-icon="download"></i><span>Install<span class="wide"> on Android</span></span></a>
+<div class="appearance-control">
+<button id="appearance" class="square" aria-label="Theme" aria-controls="themes" aria-expanded="false" aria-haspopup="menu"><i data-icon="dark"></i></button>
+<div id="themes" role="menu" aria-label="Theme" hidden>
+  <p>Appearance</p>
+  <button role="menuitemradio" data-choice="light"><i data-icon="light"></i>Light<i data-icon="check"></i></button>
+  <button role="menuitemradio" data-choice="dark"><i data-icon="dark"></i>Dark<i data-icon="check"></i></button>
+  <button role="menuitemradio" data-choice="system"><i data-icon="system"></i>System<i data-icon="check"></i></button>
+</div>
+</div>
 <button id="settings" class="square" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button>
 </div></header>
 <main class="wrap">

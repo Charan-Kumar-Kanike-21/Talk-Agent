@@ -8,6 +8,12 @@ Open **Setup.html** for setup steps and provider links. Open **Relay.html** for 
 
 For the included hosted deployment use the Render Blueprint in **render.yaml**. It provisions one paid, always-on service and a persistent disk. Enter provider keys only in the hosting dashboard. Keep the dashboard password private. This folder may sync with OneDrive, so keep actual keys, the live database and signing materials outside the project.
 
+## Appearance and playback
+
+Use the theme icon beside Settings to choose Dark, Light, or System. Relay starts in Dark and stores the selection locally for each dashboard address. System follows your device. Changing appearance during a call keeps the connection open.
+
+While reviewing a recording, use Space to pause or play and the left and right arrows to skip five seconds. These shortcuts work when the page, play button, or playback slider has focus.
+
 ## Run on your own server
 
 Install Node.js 24. Run the following in the project directory. Without live settings the server offers practice mode at http://127.0.0.1:3030.

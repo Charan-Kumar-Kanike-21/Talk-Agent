@@ -1,0 +1,23 @@
+<resources>
+    <color name="background_dark">#0A131E</color>
+    <color name="background_light">#F5F7F9</color>
+    <color name="header_dark">#101D2A</color>
+    <color name="header_light">#FFFFFF</color>
+    <!-- Follow the system for WebView's prefers-color-scheme, even when a
+         particular dashboard has a saved Light or Dark override. -->
+    <style name="RelayActivity" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <style name="RelayDarkDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#62E4C2</item>
+        <item name="android:colorBackground">@color/header_dark</item>
+        <item name="android:colorBackgroundFloating">@color/header_dark</item>
+    </style>
+    <style name="RelayLightDialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#007765</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:colorBackgroundFloating">#FFFFFF</item>
+    </style>
+</resources>
